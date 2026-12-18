@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jangan Plagiat Karyaku - Nurafiah</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Turn.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/4/turn.min.js"></script>
+
+<style>
+:root {
+    --navy: #10243c;
+    --gold: #d6aa56;
+    --cream: #f7f1e5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#091827,#183b59,#091827);
+    color: white;
+    min-height: 100vh;
+}
+
+.header {
+    padding: 18px;
+    text-align: center;
+}
+
+.header h2 {
+    font-family: 'Playfair Display',serif;
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.header p {
+    font-size: 12px;
+    color: #ddd;
+}
+
+.book-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    min-height: 590px;
+}
+
+#flipbook {
+    width: 800px;
+    height: 520px;
+}
+
+#flipbook .page {
+    background: var(--cream);
+    color: #28313b;
+    overflow: hidden;
+    padding: 35px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#flipbook .page h2 {
+    color: #173b59;
+    font-family: 'Playfair Display',serif;
+    font-weight: 700;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+#flipbook .page h3 {
+    color: #a87929;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 18px;
+}
+
+#flipbook .page p {
+    text-align: justify;
+}
+
+.cover {
+    background: linear-gradient(145deg,#0a2038,#173e5b,#071523) !important;
+    color: white !important;
+    border: 4px solid var(--gold);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.cover h1 {
+    font-family: 'Playfair Display',serif;
+    color: var(--gold);
+    font-size: 38px;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.cover .subtitle {
+    color: #f5ead4;
+    font-size: 13px;
+    margin: 20px 10px;
+}
+
+.cover .author {
+    margin-top: 45px;
+    color: var(--gold);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.cover-decoration {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.back-cover {
+    background: linear-gradient(145deg,#10243c,#071523) !important;
+    color: white !important;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.back-cover h2 {
+    color: var(--gold) !important;
+}
+
+.page-number {
+    position: absolute;
+    bottom: 12px;
+    right: 22px;
+    color: #997b4a;
+    font-size: 10px;
+}
+
+.controls {
+    text-align: center;
+    padding: 12px;
+}
+
+.controls button {
+    border: 1px solid var(--gold);
+    background: #173b59;
+    color: white;
+    border-radius: 30px;
+    padding: 9px 18px;
+    margin: 4px;
+    font-size: 12px;
+}
+
+.controls button:hover {
+    background: var(--gold);
+    color: #10243c;
+}
+
+#pageInfo {
+    color: var(--gold);
+    font-size: 13px;
+    margin: 10px;
+}
+
+.footer {
+    text-align: center;
+    padding: 18px;
+    background: #071523;
+    border-top: 1px solid var(--gold);
+    color: #ddd;
+    font-size: 12px;
+}
+
+.footer strong {
+    color: var(--gold);
+}
+
+.contents-list {
+    padding-left: 18px;
+}
+
+.contents-list li {
+    margin-bottom: 7px;
+}
+
+.quote {
+    border-left: 3px solid var(--gold);
+    padding: 12px;
+    background: #eee4d0;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+@media(max-width:768px) {
+    .book-container {
+        min-height: 450px;
+    }
+
+    #flipbook {
+        width: 340px;
+        height: 440px;
+    }
+
+    #flipbook .page {
+        padding: 16px;
+        font-size: 9px;
+        line-height: 1.5;
+    }
+
+    #flipbook .page h2 {
+        font-size: 16px;
+    }
+
+    #flipbook .page h3 {
+        font-size: 12px;
+    }
+
+    .cover h1 {
+        font-size: 23px;
+    }
+
+    .cover .subtitle {
+        font-size: 9px;
+    }
+
+    .cover-decoration {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <h2>PERPUSTAKAAN DIGITAL NURAFIAH</h2>
+    <p>Literasi Digital • Pendidikan • Karya Ilmiah</p>
+</header>
+
+<div class="book-container">
+<div id="flipbook">
+
+<!-- COVER -->
+<div class="page cover">
+    <div class="cover-decoration">📚</div>
+    <h1>JANGAN<br>PLAGIAT<br>KARYAKU</h1>
+    <div class="subtitle">
+        Memahami Plagiarisme, Etika Akademik,
+        dan Kejujuran Intelektual di Era Digital
+    </div>
+    <div class="author">NURAFIAH</div>
+</div>
+
+<!-- HALAMAN JUDUL -->
+<div class="page">
+    <h2 class="text-center mt-5">JANGAN PLAGIAT KARYAKU</h2>
+    <p class="text-center">
+        Memahami Plagiarisme, Etika Akademik,
+        dan Kejujuran Intelektual di Era Digital
+    </p>
+    <div class="text-center mt-5">
+        <h3>Penulis</h3>
+        <h2>NURAFIAH</h2>
+        <p>Indonesia</p>
+        <p class="mt-5">2026</p>
+    </div>
+</div>
+
+<!-- HAK CIPTA -->
+<div class="page">
+    <h2>HAK CIPTA</h2>
+    <p><b>Jangan Plagiat Karyaku</b></p>
+    <p>Memahami Plagiarisme, Etika Akademik, dan Kejujuran Intelektual di Era Digital.</p>
+    <p>Penulis: Nurafiah</p>
+    <hr>
+    <p>Hak cipta dilindungi oleh undang-undang.</p>
+    <p>Dilarang memperbanyak atau menyebarluaskan sebagian maupun seluruh isi buku untuk kepentingan komersial tanpa izin tertulis dari penulis, dengan memperhatikan peraturan yang berlaku.</p>
+    <p class="mt-5">Website: www.nurafiah.com</p>
+</div>
+
+<!-- KATA PENGANTAR -->
+<div class="page">
+    <h2>KATA PENGANTAR</h2>
+    <p>Puji syukur ke hadirat Tuhan Yang Maha Esa karena atas rahmat dan karunia-Nya, buku yang berjudul Jangan Plagiat Karyaku dapat disusun sebagai salah satu bentuk kontribusi dalam meningkatkan pemahaman masyarakat mengenai pentingnya kejujuran dalam menghasilkan karya tulis.</p>
+    <p>Perkembangan teknologi informasi memberikan kemudahan bagi setiap orang untuk memperoleh berbagai sumber pengetahuan melalui internet. Namun, kemudahan tersebut juga menghadirkan tantangan, salah satunya adalah meningkatnya risiko plagiarisme.</p>
+    <p>Buku ini disusun untuk memberikan pemahaman mengenai pengertian plagiarisme, berbagai bentuk tindakan penjiplakan, cara menghindarinya, teknik mengutip referensi, serta pemanfaatan AI secara bertanggung jawab.</p>
+    <p>Semoga buku ini memberikan manfaat bagi pembaca dan menjadi panduan dalam membangun budaya menulis yang jujur, kreatif, dan bertanggung jawab.</p>
+    <p class="text-end mt-4"><b>Nurafiah</b></p>
+</div>
+
+<!-- DAFTAR ISI -->
+<div class="page">
+    <h2>DAFTAR ISI</h2>
+    <ol class="contents-list">
+        <li>Mengenal Plagiarisme</li>
+        <li>Plagiarisme di Era Digital</li>
+        <li>Plagiarisme dalam Dunia Pendidikan</li>
+        <li>Teknik Menghindari Plagiarisme</li>
+        <li>Aplikasi Pendeteksi Plagiarisme</li>
+        <li>Kecerdasan Buatan dan Plagiarisme</li>
+        <li>Budaya Kejujuran Akademik</li>
+        <li>Studi Kasus dan Praktik</li>
+        <li>Penutup</li>
+        <li>Daftar Pustaka</li>
+    </ol>
+    <div class="quote">
+        "Menghargai karya orang lain adalah langkah awal menjadi penulis yang berintegritas."
+    </div>
+</div>
+
+<!-- BAB 1 -->
+<div class="page">
+    <h2>BAB 1</h2>
+    <h3>MENGENAL PLAGIARISME</h3>
+    <h3>1.1 Pengertian Plagiarisme</h3>
+    <p>Plagiarisme merupakan tindakan mengambil atau menggunakan gagasan, tulisan, hasil penelitian, maupun karya seseorang tanpa memberikan pengakuan terhadap sumber aslinya secara benar.</p>
+    <p>Dalam dunia pendidikan, plagiarisme merupakan salah satu bentuk pelanggaran etika akademik. Setiap mahasiswa dan peneliti memiliki tanggung jawab untuk menghasilkan karya yang dapat dipertanggungjawabkan.</p>
+    <h3>1.2 Sejarah dan Perkembangan</h3>
+    <p>Sebelum teknologi digital berkembang, seseorang dapat melakukan penjiplakan dengan menyalin tulisan dari buku, majalah, surat kabar, atau dokumen cetak lainnya.</p>
+    <p>Perkembangan internet kemudian mengubah cara manusia memperoleh informasi. Kini, berbagai sumber dapat diakses secara cepat melalui perangkat digital.</p>
+</div>
+
+<div class="page">
+    <h2>BAB 1 (LANJUTAN)</h2>
+    <h3>1.3 Bentuk-Bentuk Plagiarisme</h3>
+    <p>Beberapa bentuk plagiarisme yang perlu diketahui adalah:</p>
+    <ul>
+        <li>Plagiarisme langsung: menyalin tulisan tanpa pengakuan sumber.</li>
+        <li>Plagiarisme parafrasa: mengambil gagasan orang lain tanpa sitasi.</li>
+        <li>Plagiarisme gagasan: menggunakan pemikiran orang lain seolah-olah milik sendiri.</li>
+        <li>Plagiarisme sumber: mencantumkan referensi yang tidak benar.</li>
+        <li>Self-plagiarism: menggunakan kembali karya sendiri tanpa pengungkapan yang sesuai.</li>
+    </ul>
+    <h3>1.4 Faktor Penyebab</h3>
+    <p>Kurangnya pemahaman sitasi, keterbatasan waktu, rendahnya kemampuan menulis, dan keinginan memperoleh hasil secara cepat dapat menjadi penyebab plagiarisme.</p>
+    <h3>1.5 Dampak Plagiarisme</h3>
+    <p>Plagiarisme dapat merusak reputasi penulis, mengurangi kepercayaan akademik, dan menghambat perkembangan kemampuan berpikir kritis.</p>
+</div>
+
+<!-- BAB 2 -->
+<div class="page">
+    <h2>BAB 2</h2>
+    <h3>PLAGIARISME DI ERA DIGITAL</h3>
+    <h3>2.1 Perkembangan Teknologi Informasi</h3>
+    <p>Teknologi informasi telah memberikan perubahan besar dalam kegiatan belajar dan menulis. Internet memungkinkan seseorang memperoleh berbagai referensi tanpa harus datang langsung ke perpustakaan.</p>
+    <h3>2.2 Plagiarisme melalui Internet</h3>
+    <p>Internet menyediakan berbagai tulisan yang dapat dipelajari. Namun, informasi tersebut tidak boleh langsung diakui sebagai hasil pemikiran sendiri. Setiap sumber yang digunakan harus dicantumkan secara benar.</p>
+</div>
+
+<div class="page">
+    <h2>BAB 2 (LANJUTAN)</h2>
+    <h3>2.3 Kebiasaan Copy Paste</h3>
+    <p>Copy paste dapat membantu pekerjaan digital, tetapi menjadi masalah ketika tulisan orang lain diambil dan diakui sebagai karya sendiri.</p>
+    <h3>2.4 Plagiarisme di Media Sosial</h3>
+    <p>Penggunaan foto, desain, tulisan, dan video milik orang lain tanpa pengakuan dapat melanggar etika penggunaan konten digital.</p>
+    <h3>2.5 Tantangan Keaslian Karya</h3>
+    <p>Keaslian karya dapat dijaga melalui kebiasaan membaca, memahami informasi, mengembangkan gagasan, dan mencantumkan referensi.</p>
+</div>
+
+<!-- BAB 3 -->
+<div class="page">
+    <h2>BAB 3</h2>
+    <h3>PLAGIARISME DALAM DUNIA PENDIDIKAN DAN PENELITIAN</h3>
+    <h3>3.1 Tugas Mahasiswa</h3>
+    <p>Tugas mahasiswa merupakan sarana untuk mengembangkan kemampuan akademik. Melalui tugas, mahasiswa belajar membaca, menganalisis, menyusun gagasan, dan menyampaikan pendapat.</p>
+    <h3>3.2 Makalah dan Artikel Ilmiah</h3>
+    <p>Makalah dan artikel ilmiah membutuhkan landasan teori dan referensi. Setiap gagasan yang berasal dari sumber lain harus disertai sitasi yang sesuai.</p>
+</div>
+
+<div class="page">
+    <h2>BAB 3 (LANJUTAN)</h2>
+    <h3>3.3 Penulisan Skripsi</h3>
+    <p>Skripsi merupakan karya ilmiah yang disusun mahasiswa sebagai salah satu persyaratan penyelesaian pendidikan sarjana. Penulisannya membutuhkan proses penelitian dan analisis.</p>
+    <h3>3.4 Buku dan Jurnal</h3>
+    <p>Penulis buku dan jurnal memiliki tanggung jawab untuk memastikan bahwa karya yang dipublikasikan tidak mengambil tulisan orang lain tanpa pengakuan.</p>
+    <h3>3.5 Etika Akademik</h3>
+    <p>Etika akademik mencakup kejujuran, tanggung jawab, keterbukaan, dan penghargaan terhadap karya intelektual.</p>
+</div>
+
+<!-- BAB 4 -->
+<div class="page">
+    <h2>BAB 4</h2>
+    <h3>TEKNIK MENGHINDARI PLAGIARISME</h3>
+    <h3>4.1 Memilih Referensi</h3>
+    <p>Gunakan sumber yang jelas dan terpercaya, seperti buku akademik, jurnal ilmiah, laporan penelitian, dan peraturan resmi.</p>
+    <h3>4.2 Kutipan Langsung</h3>
+    <p>Kutipan langsung merupakan penggunaan pernyataan dari sumber asli dengan mempertahankan susunan kata penulis sumber. Kutipan harus disertai identitas sumber dan nomor halaman apabila dipersyaratkan.</p>
+    <h3>4.3 Kutipan Tidak Langsung</h3>
+    <p>Kutipan tidak langsung dilakukan dengan menyampaikan kembali gagasan sumber menggunakan bahasa sendiri, tanpa mengubah makna aslinya.</p>
+</div>
+
+<div class="page">
+    <h2>BAB 4 (LANJUTAN)</h2>
+    <h3>4.4 Teknik Parafrasa</h3>
+    <p>Parafrasa adalah teknik menyampaikan kembali gagasan dari sumber lain menggunakan susunan kalimat sendiri.</p>
+    <p><b>Contoh kalimat asli:</b> Hutan memiliki fungsi penting dalam menjaga keseimbangan lingkungan.</p>
+    <p><b>Contoh parafrasa:</b> Keberadaan hutan berperan dalam mempertahankan kestabilan ekosistem.</p>
+    <p>Walaupun susunan kalimat berbeda, sumber asli tetap harus dicantumkan.</p>
+    <h3>4.5 Daftar Pustaka</h3>
+    <p>Daftar pustaka berisi identitas sumber yang digunakan dalam karya ilmiah. Informasi tersebut mencakup nama penulis, tahun, judul, penerbit atau jurnal.</p>
+    <h3>4.6 Sitasi APA</h3>
+    <p>Contoh: (Sugiyono, 2019).</p>
+</div>
+
+<!-- BAB 5 -->
+<div class="page">
+    <h2>BAB 5</h2>
+    <h3>APLIKASI PENDETEKSI PLAGIARISME</h3>
+    <h3>5.1 Pengertian</h3>
+    <p>Aplikasi pendeteksi plagiarisme membantu membandingkan tulisan dengan sumber informasi lain untuk menemukan bagian yang memiliki kemiripan.</p>
+    <h3>5.2 Turnitin</h3>
+    <p>Turnitin merupakan layanan yang digunakan di lingkungan pendidikan untuk membantu pemeriksaan kemiripan dokumen.</p>
+    <h3>5.3 Grammarly</h3>
+    <p>Grammarly menyediakan fitur pemeriksaan tulisan, termasuk pemeriksaan kemiripan pada layanan tertentu.</p>
+</div>
+
+<div class="page">
+    <h2>BAB 5 (LANJUTAN)</h2>
+    <h3>5.4 Quetext</h3>
+    <p>Quetext merupakan layanan pemeriksaan kemiripan tulisan yang membantu pengguna mengevaluasi dokumen.</p>
+    <h3>5.5 Similarity Report</h3>
+    <p>Similarity report menunjukkan tingkat kemiripan antara dokumen yang diperiksa dengan sumber pembanding.</p>
+    <h3>5.6 Kelebihan dan Keterbatasan</h3>
+    <p>Hasil pemeriksaan harus dianalisis secara cermat karena tidak semua kemiripan merupakan plagiarisme. Aplikasi hanya menjadi alat bantu, bukan pengganti penilaian manusia.</p>
+</div>
+
+<!-- BAB 6 -->
+<div class="page">
+    <h2>BAB 6</h2>
+    <h3>KECERDASAN BUATAN DAN PLAGIARISME</h3>
+    <h3>6.1 Pengertian AI</h3>
+    <p>Artificial Intelligence merupakan teknologi yang dirancang untuk melakukan berbagai tugas yang biasanya membutuhkan kemampuan manusia, seperti memahami bahasa, mengenali pola, dan mengolah informasi.</p>
+    <h3>6.2 Peran AI dalam Penulisan</h3>
+    <p>AI dapat membantu menyusun kerangka tulisan, memperbaiki tata bahasa, memberikan ide, dan menjelaskan materi yang sulit dipahami.</p>
+</div>
+
+<div class="page">
+    <h2>BAB 6 (LANJUTAN)</h2>
+    <h3>6.3 Penggunaan ChatGPT</h3>
+    <p>ChatGPT dapat dimanfaatkan untuk mendukung pembelajaran, membuat contoh pertanyaan, dan memahami konsep tertentu.</p>
+    <h3>6.4 Risiko Penggunaan AI</h3>
+    <p>AI dapat menghasilkan informasi yang tidak akurat. Referensi yang diberikan perlu diverifikasi melalui sumber aslinya.</p>
+    <h3>6.5 Etika AI</h3>
+    <p>Penggunaan AI harus mengikuti kebijakan institusi pendidikan. Pengguna tetap bertanggung jawab terhadap isi karya yang dihasilkan.</p>
+    <h3>6.6 AI sebagai Alat Bantu</h3>
+    <p>AI sebaiknya mendukung kemampuan manusia, bukan menggantikan pemikiran kritis dan kreativitas penulis.</p>
+</div>
+
+<!-- BAB 7 -->
+<div class="page">
+    <h2>BAB 7</h2>
+    <h3>BUDAYA KEJUJURAN DAN INTEGRITAS AKADEMIK</h3>
+    <h3>7.1 Integritas Akademik</h3>
+    <p>Integritas akademik merupakan sikap yang mencerminkan kejujuran, tanggung jawab, dan penghargaan terhadap ilmu pengetahuan.</p>
+    <h3>7.2 Pentingnya Kejujuran</h3>
+    <p>Kejujuran menjadi dasar penting dalam menghasilkan karya ilmiah dan membangun kepercayaan pembaca.</p>
+</div>
+
+<div class="page">
+    <h2>BAB 7 (LANJUTAN)</h2>
+    <h3>7.3 Tanggung Jawab Mahasiswa</h3>
+    <p>Mahasiswa bertanggung jawab menghasilkan tugas dan karya ilmiah secara mandiri serta menggunakan referensi dengan benar.</p>
+    <h3>7.4 Peran Dosen dan Institusi</h3>
+    <p>Dosen dan institusi pendidikan perlu memberikan pemahaman mengenai etika akademik serta kebijakan pencegahan plagiarisme.</p>
+    <h3>7.5 Menulis Mandiri</h3>
+    <p>Kebiasaan membaca, mencatat, dan menyusun gagasan sendiri dapat meningkatkan kemampuan menulis.</p>
+    <h3>7.6 Lingkungan Bebas Plagiarisme</h3>
+    <p>Kejujuran harus dibangun melalui kerja sama seluruh masyarakat akademik.</p>
+</div>
+
+<!-- BAB 8 -->
+<div class="page">
+    <h2>BAB 8</h2>
+    <h3>STUDI KASUS DAN PRAKTIK</h3>
+    <h3>8.1 Contoh Kasus</h3>
+    <p>Seorang mahasiswa mengambil beberapa paragraf dari artikel internet dan memasukkannya ke dalam tugas kuliah tanpa mencantumkan sumber. Tindakan tersebut berpotensi menjadi plagiarisme.</p>
+    <h3>8.2 Memperbaiki Kutipan</h3>
+    <p>Penulis perlu mencantumkan identitas sumber dan menggunakan format kutipan yang sesuai dengan pedoman akademik.</p>
+</div>
+
+<div class="page">
+    <h2>BAB 8 (LANJUTAN)</h2>
+    <h3>8.3 Latihan Parafrasa</h3>
+    <p><b>Kalimat sumber:</b> Perkembangan teknologi informasi memberikan kemudahan bagi masyarakat dalam memperoleh informasi secara cepat.</p>
+    <p><b>Parafrasa:</b> Kemajuan teknologi digital memungkinkan masyarakat mengakses pengetahuan dengan lebih mudah dan efisien.</p>
+    <h3>8.4 Praktik Sitasi</h3>
+    <p>Contoh sitasi: (Sugiyono, 2019).</p>
+    <h3>8.5 Daftar Pustaka</h3>
+    <p>Pastikan semua referensi yang digunakan benar-benar tersedia dan sesuai dengan sumber aslinya.</p>
+    <h3>8.6 Evaluasi</h3>
+    <p>1. Apa pengertian plagiarisme?</p>
+    <p>2. Mengapa sitasi penting?</p>
+    <p>3. Bagaimana menggunakan AI secara bertanggung jawab?</p>
+</div>
+
+<!-- PENUTUP -->
+<div class="page">
+    <h2>PENUTUP</h2>
+    <p>Plagiarisme merupakan persoalan yang perlu diperhatikan oleh seluruh masyarakat, khususnya dalam lingkungan pendidikan dan penelitian.</p>
+    <p>Setiap penulis memiliki kewajiban untuk menghargai pemikiran dan karya orang lain. Penggunaan referensi harus dilakukan melalui pengutipan, parafrasa, sitasi, dan penyusunan daftar pustaka yang benar.</p>
+    <p>Perkembangan kecerdasan buatan memberikan peluang baru dalam pendidikan. Namun, teknologi harus digunakan secara bertanggung jawab.</p>
+    <div class="quote">
+        "Jangan mengambil karya orang lain untuk membangun nama sendiri. Bangunlah karya melalui pengetahuan, kreativitas, dan kejujuran."
+    </div>
+</div>
+
+<!-- DAFTAR PUSTAKA -->
+<div class="page">
+    <h2>DAFTAR PUSTAKA</h2>
+    <p>Indonesia. (2010). Peraturan Menteri Pendidikan Nasional Nomor 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi.</p>
+    <p>Indonesia. (2014). Undang-Undang Republik Indonesia Nomor 28 Tahun 2014 tentang Hak Cipta.</p>
+    <p>American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed.).</p>
+    <p>Purdue Online Writing Lab. Plagiarism Overview. Purdue University.</p>
+    <p>https://owl.purdue.edu/owl/avoiding_plagiarism/</p>
+</div>
+
+<!-- TENTANG PENULIS -->
+<div class="page">
+    <h2>TENTANG PENULIS</h2>
+    <p><b>Nurafiah</b> merupakan seorang mahasiswa di ITB Visi Nusantara Cileungsi, Program Studi Bisnis Digital.</p>
+    <p>Ketertarikannya terhadap perkembangan teknologi informasi, literasi digital, dan dunia pendidikan mendorongnya untuk terus belajar serta mengembangkan kemampuan dalam bidang penulisan dan pemanfaatan teknologi digital.</p>
+    <p>Melalui buku Jangan Plagiat Karyaku, Nurafiah ingin mengajak pembaca untuk memahami pentingnya kejujuran dalam menghasilkan karya tulis.</p>
+    <div class="quote">
+        "Jadilah penulis yang menghargai karya orang lain dan berani menunjukkan hasil pemikiran sendiri."
+    </div>
+</div>
+
+<!-- BACK COVER -->
+<div class="page back-cover">
+    <h2>TERIMA KASIH</h2>
+    <p class="mt-3">Mari membangun budaya literasi, kreativitas, dan kejujuran akademik.</p>
+    <div class="mt-5">
+        <h3 style="color:#d6aa56">NURAFIAH</h3>
+        <p>www.nurafiah.com</p>
+    </div>
+</div>
+
+</div>
+</div>
+
+<!-- NAVIGASI -->
+<div class="controls">
+    <button onclick="prevPage()">❮ Sebelumnya</button>
+    <button onclick="showContents()">☰ Daftar Isi</button>
+    <button onclick="nextPage()">Berikutnya ❯</button>
+    <button onclick="fullScreen()">⛶ Layar Penuh</button>
+
+    <div id="pageInfo">Halaman 1</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <strong>Nurafiah - www.nurafiah.com</strong>
+    <br>
+    <span>Digital Book • Literasi Digital • Pendidikan</span>
+</footer>
+
+<script>
+$(document).ready(function(){
+
+    let bookWidth = window.innerWidth <= 768 ? 340 : 800;
+    let bookHeight = window.innerWidth <= 768 ? 440 : 520;
+
+    $('#flipbook').turn({
+        width: bookWidth,
+        height: bookHeight,
+        autoCenter: true,
+        display: 'double',
+        acceleration: true,
+        gradients: true,
+        elevation: 50,
+        duration: 800
+    });
+
+    $('#flipbook').bind('turned', function(event,page){
+        $('#pageInfo').text('Halaman ' + page + ' dari ' + $('#flipbook').turn('pages'));
+    });
+
+});
+
+function nextPage(){
+    $('#flipbook').turn('next');
+}
+
+function prevPage(){
+    $('#flipbook').turn('previous');
+}
+
+function showContents(){
+    $('#flipbook').turn('page',5);
+}
+
+function fullScreen(){
+    let elem = document.documentElement;
+
+    if (!document.fullscreenElement) {
+        if(elem.requestFullscreen) {
+            elem.requestFullscreen();
+        }
+    } else {
+        if(document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    }
+}
+
+// Navigasi keyboard
+document.addEventListener('keydown',function(e){
+    if(e.key === 'ArrowRight') nextPage();
+    if(e.key === 'ArrowLeft') prevPage();
+});
+</script>
+
+</body>
+</html>
